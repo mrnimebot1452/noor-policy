@@ -59,13 +59,27 @@
   }
   const all = () => { for (const e of [...waiting.keys()]) show(e); };
 
+  /** Gone below the screen again: it waits once more, so it plays each time the reader comes down to it.
+      Nobody sees this happen, and on the way up everything stands still. */
+  function below(entries) {
+    for (const x of entries) {
+      const e = x.target;
+      if (x.isIntersecting || waiting.has(e) || !x.rootBounds || x.boundingClientRect.top < x.rootBounds.bottom || e.contains(document.activeElement)) continue;
+      const [from, big] = home.get(e);
+      waiting.set(e, from);
+      e.classList.add('wait');
+      (big ? far : near).observe(e);
+    }
+  }
+
   function seen(entries) {
     entries.filter(x => x.isIntersecting && waiting.has(x.target)).forEach((x, i) => show(x.target, Math.min(i, 8) * 80));
     // jumped over by a link: already there when the reader comes back up
     for (const e of [...waiting.keys()]) if (e.getClientRects().length && e.getBoundingClientRect().bottom < 0) show(e);
   }
 
-  let near, far;
+  const home = new Map(); // where each one comes from, for the next time
+  let near, far, under;
   // A phone with animations switched off (battery saver does it too) gets a still page.
   // An address ending in ?move=1 asks for the movement all the same. The browser remembers it, so
   // the next page and the other sites of Noor move as well; ?move=0 forgets it.
@@ -82,13 +96,17 @@
   if (asked || !matchMedia('(prefers-reduced-motion: reduce)').matches) try {
     near = new IntersectionObserver(seen, {rootMargin: '0px 0px -7% 0px'});
     far = new IntersectionObserver(seen, {rootMargin: '0px 0px -22% 0px'});
+    under = new IntersectionObserver(below, {rootMargin: '9999px 0px 180px 0px'});
     for (const [what, from, big] of list) for (const e of document.querySelectorAll(what)) {
       waiting.set(e, from);
+      home.set(e, [from, big]);
       e.classList.add('wait');
       (big ? far : near).observe(e);
+      under.observe(e);
     }
     // the end of the page: nothing may still be waiting
-    const end = new IntersectionObserver(x => { if (x.some(y => y.isIntersecting)) setTimeout(all, 1500); });
+    let atEnd = false;
+    const end = new IntersectionObserver(x => { atEnd = x.at(-1).isIntersecting; if (atEnd) setTimeout(() => atEnd && all(), 1500); });
     end.observe(document.querySelector('footer'));
     addEventListener('beforeprint', all);
     document.addEventListener('focusin', e => { for (const w of [...waiting.keys()]) if (w.contains(e.target)) show(w); });
