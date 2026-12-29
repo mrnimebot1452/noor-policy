@@ -11,7 +11,10 @@
     ['.lead', 'translateX(-54px)'],
     ['.quick li,.tips li', 'translateY(60px) scale(.95)'],
     ['.promises li', 'translateY(70px) scale(.92)'],
-    ['.card', 'perspective(1100px) translateY(90px) rotateX(12deg) scale(.95)'],
+    ['.cards .card:nth-child(odd),.door-card:nth-child(odd)', 'perspective(1100px) translate(-64px,110px) rotateX(14deg) rotate(-5deg) scale(.9)'],
+    ['.cards .card:nth-child(even),.door-card:nth-child(even)', 'perspective(1100px) translate(64px,110px) rotateX(14deg) rotate(5deg) scale(.9)'],
+    ['.q:nth-child(odd)', left],
+    ['.q:nth-child(even)', right],
     ['#links', 'cards'],
   ];
   const waiting = new Map(), ease = 'cubic-bezier(.16,1,.3,1)';
@@ -64,8 +67,15 @@
 
   let near, far;
   // A phone with animations switched off (battery saver does it too) gets a still page.
-  // An address ending in ?move=1 asks for the movement all the same.
-  const asked = new URLSearchParams(location.search).get('move') === '1';
+  // An address ending in ?move=1 asks for the movement all the same. The browser remembers it, so
+  // the next page and the other sites of Noor move as well; ?move=0 forgets it.
+  let asked = new URLSearchParams(location.search).get('move');
+  try {
+    if (asked === '1') localStorage.setItem('noor-move', '1');
+    else if (asked === '0') localStorage.removeItem('noor-move');
+    asked = asked !== '0' && localStorage.getItem('noor-move') === '1' || asked === '1';
+  } catch { asked = asked === '1'; }
+  document.documentElement.classList.toggle('moving', asked);
   if (asked) for (const s of document.styleSheets) for (const r of s.cssRules) {
     if (r.media?.mediaText.includes('prefers-reduced-motion')) r.media.mediaText = r.media.mediaText.includes('no-preference') ? 'all' : 'not all';
   }

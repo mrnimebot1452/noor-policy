@@ -39,7 +39,7 @@
   }
 
   // ---- cards that open and close softly
-  const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches && new URLSearchParams(location.search).get('move') !== '1';
+  const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches && !root.classList.contains('moving');
   const isOpen = d => d.open && !d.classList.contains('shut');
   function turn(d, open, soft = true) {
     if (isOpen(d) === open) return;

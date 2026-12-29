@@ -61,11 +61,11 @@ h2{font-size:clamp(30px,3.6vw,44px);line-height:1.25;text-wrap:balance}
 
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
 .card{border-radius:24px;overflow:hidden;background:#fff;color:#17242b;box-shadow:0 1px 2px #0c2a2a1f,0 10px 26px #0c2a2a17}
-summary{display:block;cursor:pointer;list-style:none}
+summary{display:block;background:inherit;cursor:pointer;list-style:none}
 summary::-webkit-details-marker{display:none}
 summary:focus-visible{outline-offset:-4px;border-radius:24px}
 .art{display:block;width:100%;aspect-ratio:400/190;background:linear-gradient(color-mix(in srgb,var(--c) 62%,#0a1526),var(--c));--wall:#fff;--wall2:#cfdfe2;--dome:#17938a;--shade:#0f6e6c;--bloom:#f0b94a;--win:#2f6f86}
-.head{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:2px 12px;padding:16px 14px 18px 20px;align-items:center}
+.head{position:relative;z-index:1;background:inherit;display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:2px 12px;padding:16px 14px 18px 20px;align-items:center}
 h3,.card h2{font-size:21px;line-height:1.35}
 .short{text-wrap:pretty;color:#53656d;font-size:16px;line-height:1.5}
 .arrow{grid-area:1/2/3/3;width:44px;height:44px;border-radius:50%;background:color-mix(in srgb,var(--c) 14%,#fff);position:relative;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
@@ -89,7 +89,7 @@ summary:hover .arrow{background:color-mix(in srgb,var(--c) 26%,#fff)}
 .group{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:26px;align-items:start}
 .group+.group{margin-top:64px}
 .lead{position:sticky;top:20px;border-radius:24px;overflow:hidden;color:#fff;background:color-mix(in srgb,var(--c) 72%,#000)}
-.lead h2{font-size:25px;padding:14px 20px 18px}
+.lead h2{position:relative;background:inherit;font-size:25px;padding:14px 20px 18px}
 .list{display:grid;gap:12px}
 .q h3{font-size:19px}
 .q .head{padding:14px 14px 14px 22px;min-height:72px}
@@ -178,7 +178,7 @@ summary:hover .arrow{background:color-mix(in srgb,var(--c) 26%,#fff)}
 .far .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
 
 /* from one page to the next: a soft change instead of a white flash */
-@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+@view-transition{navigation:auto}
 ::view-transition-group(*){animation-duration:.28s}
 
 /* movement: the drawings only move while they are in view */
@@ -217,6 +217,19 @@ summary:hover .arrow{background:color-mix(in srgb,var(--c) 26%,#fff)}
   .leaf.b{transform-origin:332px 0;animation:leafb 2.2s 2.9s cubic-bezier(.4,0,.2,1) forwards}
   .door .glow{animation:light 2.2s 2.9s ease-out forwards}
 }
+/* depth: the door, the drawings and the hills move at their own pace while the page is scrolled */
+@media(prefers-reduced-motion:no-preference){
+  @supports(animation-timeline:view()){
+    .cards .art,.door-card .art,.lead .art{animation:drift linear both;animation-timeline:view()}
+    summary,.door-card,.lead{overflow:hidden;overflow:clip}
+    .hero .words{animation:sink linear both;animation-timeline:scroll(root);animation-range:0 90vh;--d:70px}
+    .stars{animation:sink linear both;animation-timeline:scroll(root);animation-range:0 100vh;--d:160px}
+    .hills{animation:land linear both;animation-timeline:view()}
+  }
+}
+@keyframes drift{from{translate:0 26px;scale:1.16}to{translate:0 -14px;scale:1.02}}
+@keyframes sink{to{translate:0 var(--d)}}
+@keyframes land{from{translate:0 60px}60%,to{translate:0 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @keyframes bob{from{transform:translateY(3px)}to{transform:translateY(-5px)}}
 @keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
