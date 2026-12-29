@@ -7,9 +7,14 @@
   const $ = i => document.getElementById(i), root = document.documentElement;
   let own = {}, en = false;
 
+  // the front page was once the whole site: an old address like /#privacy-place goes on to its page
+  const old = document.body.className === 'home' && /^#(privacy|terms|contact)(-\w+)?$/.exec(location.hash);
+  if (old) location.replace(`${old[1]}/${location.search}${old[2] ? old[0] : ''}`);
+
   // ---- language; an address ending in ?lang=en opens in English
   const words = [...document.querySelectorAll('[data-k]')].map(e => ({e, k: e.dataset.k, bn: e.textContent, en: e.dataset.en}));
   const drawn = [['data-90', '৯০ দিন', '90 days'], ['data-13', '১৩+', '13+'], ['data-1x', '১×', '1×']];
+  const name = document.querySelector('title'), bnName = name.textContent;
   const all = [...document.querySelectorAll('[data-all]')];
   const cardsOf = b => [...$(b.dataset.all).querySelectorAll('.card')];
   function write() {
@@ -19,7 +24,7 @@
       if (w.e.textContent !== t) w.e.textContent = t; // a heading that is just moving in is left alone
     }
     for (const [a, bn, e] of drawn) for (const x of document.querySelectorAll(`[${a}]`)) x.textContent = en ? e : bn;
-    document.title = en ? 'Noor: privacy and terms' : 'নূর: গোপনীয়তা ও শর্ত';
+    document.title = en ? name.dataset.en : bnName;
     $('lang').textContent = en ? 'বাংলা' : 'English';
     $('lang').lang = en ? 'bn' : 'en';
     buttons();
@@ -47,7 +52,7 @@
     body.animate([{height: from + 'px', opacity: open ? 0 : 1}, {height: (open ? body.offsetHeight : 0) + 'px', opacity: open ? 1 : 0}],
       {duration: open ? 420 : 280, easing: 'cubic-bezier(.2,.8,.2,1)'}).onfinish = done;
   }
-  for (const d of document.querySelectorAll('.card')) d.querySelector('summary').onclick = e => {
+  for (const d of document.querySelectorAll('details.card')) d.querySelector('summary').onclick = e => {
     e.preventDefault();
     turn(d, !isOpen(d));
     buttons();
@@ -58,12 +63,12 @@
     buttons();
   };
   // an address like #privacy-place opens that card
-  function go() {
+  function go(e) {
     const d = /^#[\w-]+$/.test(location.hash) && document.querySelector(location.hash);
     if (d && d.classList.contains('card')) {
       turn(d, true, false);
       buttons();
-      d.scrollIntoView({block: 'center'});
+      d.scrollIntoView({block: 'center', behavior: e ? 'auto' : 'instant'});
     }
   }
   addEventListener('hashchange', go);
@@ -92,10 +97,11 @@
     return li;
   }
   function links(list) {
+    if (!$('links')) return;
     const good = list.filter(m => m && typeof m.url === 'string' && /^(https?:\/\/|mailto:|tel:)/i.test(m.url)).map(m => ({url: m.url, label: String(m.label || ''), handle: String(m.handle || ''), kind: String(m.kind || '')}));
     if (good.length) $('links').replaceChildren(...good.map(link));
   }
-  links([...$('links').querySelectorAll('a')].map(a => ({url: a.href, label: a.querySelector('b').textContent, handle: a.querySelector('span').textContent, kind: a.dataset.kind})));
+  if ($('links')) links([...$('links').querySelectorAll('a')].map(a => ({url: a.href, label: a.querySelector('b').textContent, handle: a.querySelector('span').textContent, kind: a.dataset.kind})));
 
   // ---- what the admin has set in the app. Links: the site's own list if there is
   // one, else those of the developer page with Telegram first.
@@ -107,6 +113,7 @@
   async function fresh() {
     const set = await get('app_settings?key=eq.policy&select=value').then(r => JSON.parse(r[0]?.value || '{}')).catch(() => ({}));
     if (set.texts && typeof set.texts === 'object') { own = set.texts; write(); }
+    if (!$('links')) return;
     if (Array.isArray(set.links)) return links(set.links);
     const l = await get('developer_links?select=label,handle,url,kind&order=sort.desc,id.desc').catch(() => []);
     links([...l.filter(m => m.kind === 'telegram'), ...l.filter(m => m.kind !== 'telegram')]);
@@ -118,7 +125,7 @@
   const spots = Array.from({length: 150}, () => [r(), r() ** 1.500]);
   function stars() {
     const sky = document.querySelector('.sky'), at = sky.getBoundingClientRect();
-    const text = [...sky.querySelectorAll('h1,.say,.note,.btn,.door,header a,button')].map(e => e.getBoundingClientRect());
+    const text = [...sky.querySelectorAll('h1,.say,.note,.btn,.door,.scene,header a,button')].map(e => e.getBoundingClientRect());
     $('stars').setAttribute('d', spots.slice(0, Math.min(150, 40 + at.width / 12)).map(([x, y]) => [x * at.width, y * at.height * .8])
       .filter(([x, y]) => !text.some(b => x > b.left - at.left - 10 && x < b.right - at.left + 10 && y > b.top - at.top - 10 && y < b.bottom - at.top + 10))
       .map(([x, y]) => `M${x.toFixed(0)} ${y.toFixed(0)}h.01`).join(''));
@@ -129,11 +136,13 @@
   addEventListener('load', far);
 
   const seen = new IntersectionObserver(l => { for (const x of l) x.target.classList.toggle('on', x.isIntersecting); });
-  for (const a of document.querySelectorAll('.art')) seen.observe(a);
+  for (const a of document.querySelectorAll('.art,.scene')) seen.observe(a);
 
   let saved;
   try { saved = localStorage.getItem('noor-lang'); } catch {}
-  en = (new URLSearchParams(location.search).get('lang') || saved) === 'en';
+  const asked = new URLSearchParams(location.search).get('lang');
+  en = (asked || saved) === 'en';
+  if (asked) try { localStorage.setItem('noor-lang', en ? 'en' : 'bn'); } catch {} // the next page follows
   write();
   go();
   const size = new ResizeObserver(stars);

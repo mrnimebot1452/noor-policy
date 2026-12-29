@@ -6,8 +6,10 @@
   const up = 'translateY(54px)', left = 'translateX(-68px)', right = 'translateX(68px)';
   // what moves, where it comes from, and if it is big: big things wait until more of them is in view
   const list = [
-    ['.top h2,.promises h2,.ground h2', 'words'],
-    ['.top p,.ground .in>p', up],
+    ['.top h2,.promises h2,.quick h2,.ask h2', 'words'],
+    ['.top p,.ask p,.warn', up],
+    ['.lead', 'translateX(-54px)'],
+    ['.quick li,.tips li', 'translateY(60px) scale(.95)'],
     ['.promises li', 'translateY(70px) scale(.92)'],
     ['.card', 'perspective(1100px) translateY(90px) rotateX(12deg) scale(.95)'],
     ['#links', 'cards'],
