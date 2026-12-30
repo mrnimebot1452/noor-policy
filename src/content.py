@@ -127,8 +127,8 @@ PRIVACY = [
 TERMS = [
     ('agree', '#1F8A80', ('শর্তগুলো কার জন্য', 'Who these terms are for'),
      ('যিনি নূর ব্যবহার করেন, তাঁর আর আমাদের মধ্যে', 'Between you, who use Noor, and us'),
-     ('নূর অ্যাপ, ডেস্কটপ অ্যাপ বা ওয়েবসাইট ব্যবহার করলে ধরে নেওয়া হয় আপনি এই শর্তগুলো মানছেন। কোনোটা মানতে না পারলে নূর ব্যবহার না করাই ভালো, আর আমাদের জানালে খুশি হব।\n\nনূরের মূল জিনিসগুলো, মানে নামাজের সময়, অ্যালার্ম, কুরআন, দোয়া, তাসবিহ আর কিবলা, সবার জন্য ফ্রি।',
-      'By using the Noor app, the desktop app or the websites you accept these terms. If you cannot accept one of them, it is better not to use Noor, and we would be glad to hear from you.\n\nThe heart of Noor, that is prayer times, alarms, the Quran, duas, tasbih and Qibla, is free for everyone.')),
+     ('নূর অ্যাপ, ডেস্কটপ অ্যাপ বা ওয়েবসাইট ব্যবহার করলে ধরে নেওয়া হয় আপনি এই শর্তগুলো মানছেন। কোনোটা মানতে না পারলে নূর ব্যবহার না করাই ভালো, আর আমাদের জানালে খুশি হব।\n\nনূরের মূল জিনিসগুলো, মানে নামাজের সময়, অ্যালার্ম, কুরআন, দোয়া আর তাসবিহ, সবার জন্য ফ্রি।',
+      'By using the Noor app, the desktop app or the websites you accept these terms. If you cannot accept one of them, it is better not to use Noor, and we would be glad to hear from you.\n\nThe heart of Noor, that is prayer times, alarms, the Quran, duas and tasbih, is free for everyone.')),
     ('account', '#3E7CB1', ('আপনার অ্যাকাউন্ট', 'Your account'),
      ('নিজের অ্যাকাউন্ট নিজের দায়িত্বে, ১৩ বছর থেকে', 'Yours to look after, from the age of 13'),
      ('কমিউনিটি, পরিবারের গ্রুপ আর প্রিমিয়ামের জন্য অ্যাকাউন্ট লাগে, আর অ্যাকাউন্ট খুলতে বয়স অন্তত ১৩ হতে হবে। নিজের Google অ্যাকাউন্ট দিয়েই লগইন করুন।\n\nঅ্যাকাউন্ট থেকে যা করা হয় তার দায়িত্ব আপনার। অন্য কারও নাম বা ছবি নিয়ে নিজেকে সেই মানুষ বলে চালাবেন না।',
@@ -147,8 +147,8 @@ TERMS = [
       'If you see something bad, report the post, comment or profile. A person looks at it and then decides.\n\nWhere rules are broken we may delete a post or comment, remove the bad parts of a profile, and for repeated or serious cases close the account. If you think something was removed by mistake, write to us and we will look again.')),
     ('times', '#2F7F96', ('নামাজের সময় আর অ্যালার্ম', 'Prayer times and alarms'),
      ('নিজের মসজিদের সময়ের সাথে মিলিয়ে নিন', 'Compare them with your own mosque'),
-     ('নামাজের সময় সূর্যের অবস্থান থেকে হিসাব করা। মসজিদের সময়ের সাথে দু-এক মিনিট এদিক-ওদিক হতে পারে, তাই একবার মিলিয়ে নিন। সেহরি আর ইফতারের সময় একটু সাবধানতা রাখুন। রমজান আর ঈদের তারিখ চাঁদ দেখার ওপর।\n\nফোনের ব্যাটারি সেভার, বন্ধ ফোন বা অনুমতি না থাকার কারণে অ্যালার্ম না-ও বাজতে পারে। ছবি থেকে পড়া জামাতের সময়েও ভুল থাকতে পারে, বসানোর আগে দেখে নিন। কিবলার কাঁটা কাছের লোহা বা চুম্বকে ঘুরে যেতে পারে।',
-      'Prayer times are worked out from the position of the sun. They may differ from your mosque by a minute or two, so compare them once. Leave a little care at sehri and iftar. The dates of Ramadan and Eid depend on the moon.\n\nAn alarm may fail to ring because of a battery saver, a phone that is off or a missing permission. Jamaat times read from a photo can be wrong too, so check them before you save. Iron or magnets nearby can turn the Qibla needle.')),
+     ('নামাজের সময় সূর্যের অবস্থান থেকে হিসাব করা। মসজিদের সময়ের সাথে দু-এক মিনিট এদিক-ওদিক হতে পারে, তাই একবার মিলিয়ে নিন। সেহরি আর ইফতারের সময় একটু সাবধানতা রাখুন। রমজান আর ঈদের তারিখ চাঁদ দেখার ওপর।\n\nফোনের ব্যাটারি সেভার, বন্ধ ফোন বা অনুমতি না থাকার কারণে অ্যালার্ম না-ও বাজতে পারে। ছবি থেকে পড়া জামাতের সময়েও ভুল থাকতে পারে, বসানোর আগে দেখে নিন।',
+      'Prayer times are worked out from the position of the sun. They may differ from your mosque by a minute or two, so compare them once. Leave a little care at sehri and iftar. The dates of Ramadan and Eid depend on the moon.\n\nAn alarm may fail to ring because of a battery saver, a phone that is off or a missing permission. Jamaat times read from a photo can be wrong too, so check them before you save.')),
     ('faith', '#2C7A5E', ('কুরআন, হাদিস আর মাসআলা', 'Quran, hadith and rulings'),
      ('নূর সাথী, আলেমের বদলি নয়', 'Noor is a companion, not a scholar'),
      ('কুরআন, অনুবাদ, হাদিস আর দোয়া আমরা পরিচিত উৎস থেকে নিই, আর উৎসের নাম অ্যাপের “অ্যাপ সম্পর্কে” পাতায় লেখা আছে। তবু মানুষের কাজে ভুল থাকতে পারে। কোথাও ভুল দেখলে জানাবেন, আমরা ঠিক করব।\n\nনূর ফতোয়া দেয় না। নিজের জীবনের কোনো মাসআলা হলে একজন বিশ্বস্ত আলেমকে জিজ্ঞেস করুন। কমিউনিটিতে মানুষ যা লেখেন তা তাঁদের নিজের কথা।',
@@ -179,8 +179,8 @@ TERMS = [
 FAQ = [
     ('noor', '#3E7CB1', 'about', ('নূর নিয়ে', 'About Noor'), [
         ('free', ('নূর কি পুরোপুরি ফ্রি?', 'Is Noor free?'),
-         ('নামাজের সময়, অ্যালার্ম, কুরআন, দোয়া, তাসবিহ আর কিবলা সবসময় সবার জন্য ফ্রি। অ্যাপে কোনো বিজ্ঞাপনও নেই।\n\nপ্রিমিয়াম নিলে বাড়তি সাজ আর কিছু সুবিধা মেলে। না নিলে ইবাদতের কিছুই আটকায় না।',
-          'Prayer times, alarms, the Quran, duas, tasbih and Qibla are always free for everyone. There are no ads either.\n\nPremium adds looks and a few extras. Nothing you need for worship is locked without it.'), 'terms-premium'),
+         ('নামাজের সময়, অ্যালার্ম, কুরআন, দোয়া আর তাসবিহ সবসময় সবার জন্য ফ্রি। অ্যাপে কোনো বিজ্ঞাপনও নেই।\n\nপ্রিমিয়াম নিলে বাড়তি সাজ আর কিছু সুবিধা মেলে। না নিলে ইবাদতের কিছুই আটকায় না।',
+          'Prayer times, alarms, the Quran, duas and tasbih are always free for everyone. There are no ads either.\n\nPremium adds looks and a few extras. Nothing you need for worship is locked without it.'), 'terms-premium'),
         ('where', ('কোন কোন ডিভাইসে চলে?', 'Which devices does it run on?'),
          ('অ্যান্ড্রয়েড ফোনে, আর উইন্ডোজ কম্পিউটারে ডেস্কটপ অ্যাপ হিসেবে। iPhone-এ এখনো নেই।\n\nএকই Google অ্যাকাউন্ট দিয়ে লগইন করলে দুই জায়গায় একই হিসাব পাবেন।',
           'On Android phones, and on Windows computers as a desktop app. There is no iPhone version yet.\n\nSign in with the same Google account and both show the same record.'), ''),
