@@ -5,7 +5,9 @@
   const API = 'https://yyjhgjibdokwqctalgrd.supabase.co/rest/v1/';
   const KEY = 'sb_publishable_qiKQ9Gl4whHJL_S_gStoMA_wRhvwVXu'; // the public key, the same as in the apps
   const $ = i => document.getElementById(i), root = document.documentElement;
-  let own = {}, en = false;
+  // the pages under en/ are in English for good; their button leads to the same page in Bangla
+  const to = $('lang').dataset.to;
+  let own = {}, en = !!to;
 
   // the front page was once the whole site: an old address like /#privacy-place goes on to its page
   const old = document.body.className === 'home' && /^#(privacy|terms|contact)(-\w+)?$/.exec(location.hash);
@@ -141,13 +143,14 @@
   let saved;
   try { saved = localStorage.getItem('noor-lang'); } catch {}
   const asked = new URLSearchParams(location.search).get('lang');
-  en = (asked || saved) === 'en';
-  if (asked) try { localStorage.setItem('noor-lang', en ? 'en' : 'bn'); } catch {} // the next page follows
+  if (!to) en = (asked || saved) === 'en';
+  if (asked && !to) try { localStorage.setItem('noor-lang', en ? 'en' : 'bn'); } catch {} // the next page follows
   write();
   go();
   const size = new ResizeObserver(stars);
   size.observe(document.querySelector('.sky'));
   $('lang').onclick = () => {
+    if (to) return location.assign(to + location.hash);
     en = !en;
     write();
     stars();

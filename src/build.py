@@ -1,14 +1,55 @@
 #!/usr/bin/env python3
-"""Builds the five pages out of layout.html, the page bodies, content.py and art.py.
+"""Builds the five pages out of layout.html, the page bodies, content.py and art.py,
+in Bangla and, under en/, in English, and the list of them for search engines (sitemap.xml).
 With a folder of the app (.../noor) as argument it also writes the list of texts
 for the admin panel, lib/core/policy_texts.dart. Copy that file to noor-pc too."""
 import html, pathlib, re, sys
+from html.parser import HTMLParser
 from art import A, A2
 from content import TOP, PRIVACY, TERMS, FAQ, QUICK
 
 here = pathlib.Path(__file__).parent
 esc = lambda t: html.escape(t, quote=True)
 read = lambda n: (here / n).read_text().rstrip('\n')
+
+
+SITE = 'https://mrnimebot1452.github.io/noor-policy/'
+
+
+class English(HTMLParser):
+    """Where the words stand that have English beside them, and that English."""
+    def __init__(self, t):
+        super().__init__(convert_charrefs=False)
+        self.start = [0]
+        for l in t.split('\n'):
+            self.start.append(self.start[-1] + len(l) + 1)
+        self.now, self.found = None, []
+        self.feed(t)
+
+    def here(self):
+        l, c = self.getpos()
+        return self.start[l - 1] + c
+
+    def handle_starttag(self, tag, attrs):
+        assert not self.now, (tag, self.now)  # words only, nothing inside them
+        en = dict(attrs).get('data-en')
+        if en is not None:
+            self.now = (self.here() + len(self.get_starttag_text()), en)
+
+    def handle_endtag(self, tag):
+        if self.now:
+            self.found.append((self.now[0], self.here(), self.now[1]))
+            self.now = None
+
+
+def english(t, page):
+    for a, b, en in reversed(English(t).found):
+        t = t[:a] + html.escape(en, quote=False) + t[b:]
+    for bn, en in (('৯০ দিন', '90 days'), ('১৩+', '13+'), ('১×', '1×')):  # drawn words, as in site.js
+        t = t.replace(f'>{bn}</text>', f'>{en}</text>')
+    t, n = re.subn(r'<button id="lang"[^>]*>English</button>', f'<button id="lang" type="button" lang="bn" data-to="{"../" * (1 + (page != "home"))}{at(page)}?lang=bn">বাংলা</button>', t)
+    assert n == 1, page
+    return t.replace('<html lang="bn">', '<html lang="en">')
 
 
 def text(k, two, tag='span', more=''):
@@ -52,11 +93,11 @@ SVG = {'pay': '<rect x="2.5" y="6" width="19" height="12.500" rx="3"/><circle cx
        'data': '<circle cx="12" cy="8" r="4"/><path d="M4.500 20.500c.6-4.500 3.500-6.500 7.500-6.500s6.900 2 7.500 6.500"/>',
        'text': '<path d="M12 6.500C9.500 4.800 6.500 4.300 3 4.500V18c3.500-.2 6.500.3 9 2 2.500-1.700 5.500-2.200 9-2V4.500c-3.500-.2-6.500.3-9 2zM12 6.500V20"/>'}
 TONE = {'pay': '#b9822b', 'fault': '#c8743e', 'data': '#6a5ac0', 'text': '#2fa06b'}
-WHAT = {'home': (('নূর: গোপনীয়তা ও শর্ত', 'Noor: privacy and terms'), 'নূর কোন তথ্য নেয়, কেন নেয়, আর নূর ব্যবহারের নিয়মগুলো কী, সব এখানে সহজ কথায়।'),
-        'privacy': (('গোপনীয়তার নীতি | নূর', 'Privacy policy | Noor'), 'নূর কোন তথ্য নেয়, কেন নেয়, কোথায় রাখে আর কে দেখতে পারে, ছবিসহ সহজ কথায়।'),
-        'terms': (('ব্যবহারের শর্ত | নূর', 'Terms of use | Noor'), 'নূর ব্যবহারের নিয়মগুলো, ছবিসহ সহজ কথায়।'),
-        'faq': (('প্রশ্ন ও উত্তর | নূর', 'Questions and answers | Noor'), 'নামাজের সময়, অ্যালার্ম, অ্যাকাউন্ট, টাকা আর কমিউনিটি নিয়ে সবচেয়ে দরকারি প্রশ্নের সোজা উত্তর।'),
-        'contact': (('যোগাযোগ | নূর', 'Contact | Noor'), 'নূরের টেলিগ্রামসহ সব ঠিকানা, আর কী লিখলে তাড়াতাড়ি সমাধান হয়।')}
+WHAT = {'home': (('নূর অ্যাপ: গোপনীয়তা ও শর্ত', 'Noor app: privacy and terms'), 'নূর কোন তথ্য নেয়, কেন নেয়, আর নূর ব্যবহারের নিয়মগুলো কী, সব এখানে সহজ কথায়।', 'What Noor asks for and why, and the rules for using the app, all in plain words.'),
+        'privacy': (('গোপনীয়তার নীতি | নূর অ্যাপ', 'Privacy policy | Noor app'), 'নূর কোন তথ্য নেয়, কেন নেয়, কোথায় রাখে আর কে দেখতে পারে, ছবিসহ সহজ কথায়।', 'What the Noor app collects, why, where it is kept and who can see it, in plain words with pictures.'),
+        'terms': (('ব্যবহারের শর্ত | নূর অ্যাপ', 'Terms of use | Noor app'), 'নূর ব্যবহারের নিয়মগুলো, ছবিসহ সহজ কথায়।', 'The rules for using the Noor app, in plain words with pictures.'),
+        'faq': (('প্রশ্ন ও উত্তর | নূর অ্যাপ', 'Questions and answers | Noor app'), 'নামাজের সময়, অ্যালার্ম, অ্যাকাউন্ট, টাকা আর কমিউনিটি নিয়ে সবচেয়ে দরকারি প্রশ্নের সোজা উত্তর।', 'Plain answers about prayer times, alarms, accounts, payments and the community in the Noor app.'),
+        'contact': (('যোগাযোগ | নূর অ্যাপ', 'Contact | Noor app'), 'নূরের টেলিগ্রামসহ সব ঠিকানা, আর কী লিখলে তাড়াতাড়ি সমাধান হয়।', 'Telegram and the other ways to reach the makers of Noor, and what to write to get help quickly.')}
 used, seen = {}, set()
 for page in PAGES:
     nav = ''.join(f'<a href="~/{at(p)}"{" aria-current=page" if p == page else ""}>{text("nav." + p, TOP["nav." + p])}</a>' for p in PAGES)
@@ -65,9 +106,10 @@ for page in PAGES:
     question = {k: (q, tone) for _, tone, _, _, items in FAQ for k, q, _, _ in items}
     ask = '' if page == 'contact' else '<div class="ask"><div>{{contact.title h2}}{{contact.say p}}</div><a class="btn" href="~/contact/">{{contact.go}}</a></div>'
     title = WHAT[page][0]
+    en = WHAT[page][2]
     put = {
         'body': read(page + '.html'), 'header': read('header.html'), 'defs': read('defs.svg'), 'door': read('door.svg'), 'ask': ask, 'nav': nav, 'page': page, 'at': at(page),
-        'title': f'<title data-en="{esc(title[1])}">{title[0]}</title>', 'name': title[0], 'about': WHAT[page][1],
+        'title': f'<title data-en="{esc(title[1])}">{title[0]}</title>', **{k: f'[[{k}]]' for k in ('url', 'name', 'about', 'locale')},
         'cards': cards(page, PRIVACY if page == 'privacy' else TERMS) if page in ('privacy', 'terms') else '',
         'groups': groups() if page == 'faq' else '', 'scene': A2.get(page, ''),
         'doors': '\n'.join([door('privacy', '#2f6f86', 'safe', 'privacy.title'), door('terms', '#8a3f5e', 'agree', 'terms.title'), door('faq', '#2c5f9e', 'faq', 'faq.title'), door('contact', '#1f7a5c', 'contact', 'nav.contact')]),
@@ -78,15 +120,25 @@ for page in PAGES:
     for _ in range(3):
         t = re.sub(r'<!--(\w+)-->', lambda m: put[m[1]], t)
     t = re.sub(r'\{\{([\w.]+)(?: (\w+)(?: ([^}]*))?)?\}\}', lambda m: text(m[1], TOP[m[1]], m[2] or 'span', ' ' + m[3] if m[3] else ''), t)
-    t = re.sub(r'(\d\.\d)00\b', r'\1', t).replace('~/', './' if page == 'home' else '../')
+    t = re.sub(r'(\d\.\d)00\b', r'\1', t)
     assert '{{' not in t and len(re.findall(' id="([^"]+)"', t)) == len(set(re.findall(' id="([^"]+)"', t))), page
-    f = here.parent / at(page) / 'index.html'
-    f.parent.mkdir(exist_ok=True)
-    f.write_text(t + '\n')
+    for d, out in (('', t), ('en/', english(t, page))):
+        name, about = (title[1], en) if d else (title[0], WHAT[page][1])
+        for k, v in (('url', SITE + d + at(page)), ('name', name), ('about', about), ('locale', 'en_US' if d else 'bn_BD')):
+            out = out.replace(f'[[{k}]]', esc(v))
+        # the English pages lie one folder deeper, and only the files they share do not
+        out = re.sub(r'~/(?=img/|font/|style\.css|site\.js|move\.js)', '../' * ((page != 'home') + bool(d)) or './', out).replace('~/', './' if page == 'home' else '../')
+        assert '~/' not in out and '[[' not in out, page
+        f = here.parent / d / at(page) / 'index.html'
+        f.parent.mkdir(exist_ok=True)
+        f.write_text(out + '\n')
     used[page] = set(re.findall(r'data-k="([\w.-]+)"', t))
     seen |= used[page]
     print(page, len(t) // 1024, 'KB')
 assert not set(TOP) - seen, set(TOP) - seen
+links = lambda p: ''.join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{SITE}{d}{at(p)}"/>' for l, d in (('bn', ''), ('en', 'en/'), ('x-default', '')))
+(here.parent / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+    + ''.join(f'<url><loc>{SITE}{d}{at(p)}</loc>{links(p)}</url>\n' for d in ('', 'en/') for p in PAGES) + '</urlset>\n')
 
 if len(sys.argv) > 1:
     q = lambda t: "'" + t.replace('\\', '\\\\').replace("'", "\\'").replace('$', '\\$').replace('\n', '\\n') + "'"
