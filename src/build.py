@@ -57,11 +57,13 @@ def text(k, two, tag='span', more=''):
 
 
 def art(name, cls='art'):
-    return f'<svg class="{cls}" viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{A.get(name) or A2[name]}</svg>'
+    if cls == 'art':  # a picture on the wall with its own lamp
+        return f'<span class="pic">{art(name, "art ")}<i class="shade"></i><i class="beam"></i><i class="rod"></i></span>'
+    return f'<svg class="{cls.strip()}" viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{A.get(name) or A2[name]}</svg>'
 
 
 def cards(part, items):
-    return '\n'.join(f'''<details class="card" id="{part}-{k}" style="--c:{tone}">
+    return '\n'.join(f'''<details class="card lit" id="{part}-{k}" style="--c:{tone}">
 <summary>{art(k)}
 <div class="head">{text(f'{part}-{k}.t', title, 'h2')}{text(f'{part}-{k}.s', short, 'span', ' class="short"')}<i class="arrow" aria-hidden="true"></i></div></summary>
 <div class="body">{text(f'{part}-{k}.b', body, 'p')}</div>
@@ -75,10 +77,10 @@ def groups():
         rows = []
         for k, q, a, to in items:
             more = f'<a class="more" href="~/{to.split("-")[0]}/#{to}">{text(to + ".t", named[to])}</a>' if to else ''
-            rows.append(f'''<details class="card q" id="faq-{k}"><summary><div class="head">{text(f'faq-{k}.q', q, 'h3')}<i class="arrow" aria-hidden="true"></i></div></summary>
+            rows.append(f'''<details class="card q lit" id="faq-{k}"><summary><div class="head">{text(f'faq-{k}.q', q, 'h3')}<i class="arrow" aria-hidden="true"></i></div></summary>
 <div class="body">{text(f'faq-{k}.a', a, 'p')}{more}</div></details>''')
         out.append(f'''<section class="in group" id="{g}" style="--c:{tone}">
-<div class="lead">{art(pic)}{text(f'faq.{g}', name, 'h2')}</div>
+<div class="lead lit">{art(pic)}{text(f'faq.{g}', name, 'h2')}</div>
 <div class="list">
 {chr(10).join(rows)}
 </div></section>''')
@@ -93,15 +95,15 @@ SVG = {'pay': '<rect x="2.5" y="6" width="19" height="12.500" rx="3"/><circle cx
        'data': '<circle cx="12" cy="8" r="4"/><path d="M4.500 20.500c.6-4.500 3.500-6.500 7.500-6.500s6.900 2 7.500 6.500"/>',
        'text': '<path d="M12 6.500C9.500 4.800 6.500 4.300 3 4.500V18c3.500-.2 6.500.3 9 2 2.500-1.700 5.500-2.200 9-2V4.500c-3.500-.2-6.500.3-9 2zM12 6.500V20"/>'}
 TONE = {'pay': '#b9822b', 'fault': '#c8743e', 'data': '#6a5ac0', 'text': '#2fa06b'}
-WHAT = {'home': (('নূর অ্যাপ: গোপনীয়তা ও শর্ত', 'Noor app: privacy and terms'), 'নূর কোন তথ্য নেয়, কেন নেয়, আর নূর ব্যবহারের নিয়মগুলো কী, সব এখানে সহজ কথায়।', 'What Noor asks for and why, and the rules for using the app, all in plain words.'),
-        'privacy': (('গোপনীয়তার নীতি | নূর অ্যাপ', 'Privacy policy | Noor app'), 'নূর কোন তথ্য নেয়, কেন নেয়, কোথায় রাখে আর কে দেখতে পারে, ছবিসহ সহজ কথায়।', 'What the Noor app collects, why, where it is kept and who can see it, in plain words with pictures.'),
-        'terms': (('ব্যবহারের শর্ত | নূর অ্যাপ', 'Terms of use | Noor app'), 'নূর ব্যবহারের নিয়মগুলো, ছবিসহ সহজ কথায়।', 'The rules for using the Noor app, in plain words with pictures.'),
-        'faq': (('প্রশ্ন ও উত্তর | নূর অ্যাপ', 'Questions and answers | Noor app'), 'নামাজের সময়, অ্যালার্ম, অ্যাকাউন্ট, টাকা আর কমিউনিটি নিয়ে সবচেয়ে দরকারি প্রশ্নের সোজা উত্তর।', 'Plain answers about prayer times, alarms, accounts, payments and the community in the Noor app.'),
-        'contact': (('যোগাযোগ | নূর অ্যাপ', 'Contact | Noor app'), 'নূরের টেলিগ্রামসহ সব ঠিকানা, আর কী লিখলে তাড়াতাড়ি সমাধান হয়।', 'Telegram and the other ways to reach the makers of Noor, and what to write to get help quickly.')}
+WHAT = {'home': (('নূরঘর অ্যাপ: গোপনীয়তা ও শর্ত', 'NoorGhor app: privacy and terms'), 'নূরঘর কোন তথ্য নেয়, কেন নেয়, আর নূরঘর ব্যবহারের নিয়মগুলো কী, সব এখানে সহজ কথায়।', 'What NoorGhor asks for and why, and the rules for using the app, all in plain words.'),
+        'privacy': (('গোপনীয়তার নীতি | নূরঘর অ্যাপ', 'Privacy policy | NoorGhor app'), 'নূরঘর কোন তথ্য নেয়, কেন নেয়, কোথায় রাখে আর কে দেখতে পারে, ছবিসহ সহজ কথায়।', 'What the NoorGhor app collects, why, where it is kept and who can see it, in plain words with pictures.'),
+        'terms': (('ব্যবহারের শর্ত | নূরঘর অ্যাপ', 'Terms of use | NoorGhor app'), 'নূরঘর ব্যবহারের নিয়মগুলো, ছবিসহ সহজ কথায়।', 'The rules for using the NoorGhor app, in plain words with pictures.'),
+        'faq': (('প্রশ্ন ও উত্তর | নূরঘর অ্যাপ', 'Questions and answers | NoorGhor app'), 'নামাজের সময়, অ্যালার্ম, অ্যাকাউন্ট, টাকা আর কমিউনিটি নিয়ে সবচেয়ে দরকারি প্রশ্নের সোজা উত্তর।', 'Plain answers about prayer times, alarms, accounts, payments and the community in the NoorGhor app.'),
+        'contact': (('যোগাযোগ | নূরঘর অ্যাপ', 'Contact | NoorGhor app'), 'নূরঘরের টেলিগ্রামসহ সব ঠিকানা, আর কী লিখলে তাড়াতাড়ি সমাধান হয়।', 'Telegram and the other ways to reach the makers of NoorGhor, and what to write to get help quickly.')}
 used, seen = {}, set()
 for page in PAGES:
     nav = ''.join(f'<a href="~/{at(p)}"{" aria-current=page" if p == page else ""}>{text("nav." + p, TOP["nav." + p])}</a>' for p in PAGES)
-    door = lambda p, tone, pic, name: f'''<a class="card door-card" href="~/{at(p)}" style="--c:{tone}">{art(pic)}
+    door = lambda p, tone, pic, name: f'''<a class="card door-card lit" href="~/{at(p)}" style="--c:{tone}">{art(pic)}
 <span class="head">{text(name, TOP[name], 'h3')}{text('home.' + p, TOP['home.' + p], 'span', ' class="short"')}<i class="arrow go" aria-hidden="true"></i></span></a>'''
     question = {k: (q, tone) for _, tone, _, _, items in FAQ for k, q, _, _ in items}
     ask = '' if page == 'contact' else '<div class="ask"><div>{{contact.title h2}}{{contact.say p}}</div><a class="btn" href="~/contact/">{{contact.go}}</a></div>'
@@ -113,8 +115,8 @@ for page in PAGES:
         'cards': cards(page, PRIVACY if page == 'privacy' else TERMS) if page in ('privacy', 'terms') else '',
         'groups': groups() if page == 'faq' else '', 'scene': A2.get(page, ''),
         'doors': '\n'.join([door('privacy', '#2f6f86', 'safe', 'privacy.title'), door('terms', '#8a3f5e', 'agree', 'terms.title'), door('faq', '#2c5f9e', 'faq', 'faq.title'), door('contact', '#1f7a5c', 'contact', 'nav.contact')]),
-        'quick': '\n'.join(f'<li><a href="~/faq/#faq-{k}" style="--c:{question[k][1]}">{text(f"faq-{k}.q", question[k][0])}</a></li>' for k in QUICK),
-        'tips': '\n'.join(f'<li style="--c:{TONE[k]}"><svg viewBox="0 0 24 24" aria-hidden="true">{SVG[k]}</svg><h3 data-k="write.{k}" data-en="{esc(TOP["write." + k][1])}">{TOP["write." + k][0]}</h3>{text(f"write.{k}.b", TOP[f"write.{k}.b"], "p")}</li>' for k in SVG),
+        'quick': '\n'.join(f'<li class="lit"><a href="~/faq/#faq-{k}" style="--c:{question[k][1]}">{text(f"faq-{k}.q", question[k][0])}</a></li>' for k in QUICK),
+        'tips': '\n'.join(f'<li class="lit" style="--c:{TONE[k]}"><svg viewBox="0 0 24 24" aria-hidden="true">{SVG[k]}</svg><h3 data-k="write.{k}" data-en="{esc(TOP["write." + k][1])}">{TOP["write." + k][0]}</h3>{text(f"write.{k}.b", TOP[f"write.{k}.b"], "p")}</li>' for k in SVG),
     }
     t = read('layout.html')
     for _ in range(3):
@@ -127,7 +129,7 @@ for page in PAGES:
         for k, v in (('url', SITE + d + at(page)), ('name', name), ('about', about), ('locale', 'en_US' if d else 'bn_BD')):
             out = out.replace(f'[[{k}]]', esc(v))
         # the English pages lie one folder deeper, and only the files they share do not
-        out = re.sub(r'~/(?=img/|font/|style\.css|site\.js|move\.js)', '../' * ((page != 'home') + bool(d)) or './', out).replace('~/', './' if page == 'home' else '../')
+        out = re.sub(r'~/(?=img/|font/|style\.css|\w+\.js)', '../' * ((page != 'home') + bool(d)) or './', out).replace('~/', './' if page == 'home' else '../')
         assert '~/' not in out and '[[' not in out, page
         f = here.parent / d / at(page) / 'index.html'
         f.parent.mkdir(exist_ok=True)

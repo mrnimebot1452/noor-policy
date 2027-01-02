@@ -41,7 +41,7 @@
   }
 
   // ---- cards that open and close softly
-  const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches && !root.classList.contains('moving');
+  const still = () => !root.classList.contains('full');
   const isOpen = d => d.open && !d.classList.contains('shut');
   function turn(d, open, soft = true) {
     if (isOpen(d) === open) return;
@@ -127,7 +127,7 @@
   const spots = Array.from({length: 150}, () => [r(), r() ** 1.500]);
   function stars() {
     const sky = document.querySelector('.sky'), at = sky.getBoundingClientRect();
-    const text = [...sky.querySelectorAll('h1,.say,.note,.btn,.door,.scene,header a,button')].map(e => e.getBoundingClientRect());
+    const text = [...sky.querySelectorAll('h1,.say,.note,.btn,.gate,.scene,header a,button')].map(e => e.getBoundingClientRect());
     $('stars').setAttribute('d', spots.slice(0, Math.min(150, 40 + at.width / 12)).map(([x, y]) => [x * at.width, y * at.height * .8])
       .filter(([x, y]) => !text.some(b => x > b.left - at.left - 10 && x < b.right - at.left + 10 && y > b.top - at.top - 10 && y < b.bottom - at.top + 10))
       .map(([x, y]) => `M${x.toFixed(0)} ${y.toFixed(0)}h.01`).join(''));

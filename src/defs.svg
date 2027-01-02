@@ -1,4 +1,6 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="brass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a6128"/><stop offset=".35" stop-color="#ffdf9a"/><stop offset=".6" stop-color="#c8913f"/><stop offset="1" stop-color="#5e3d16"/></linearGradient>
+<symbol id="lan" viewBox="0 0 60 130"><path d="M2 14h20q12 0 12 14" fill="none" stroke="#8f6a33" stroke-width="5" stroke-linecap="round"/><path d="M0 2h6v26H0z" fill="url(#brass)"/><path d="M31 26h6v8h-6z" fill="url(#brass)"/><path d="M18 50q16-32 32 0z" fill="url(#brass)"/><path d="M14 50h40v5H14z" fill="url(#brass)"/><path d="M17 55h34l6 30-10 24H21L11 85z" fill="#ffd680"/><path d="M34 62c9 11 8 27 0 33-8-6-9-22 0-33z" fill="#fffbe6"/><path d="M17 55 11 85l10 24M51 55l6 30-10 24M34 55v54M11 85h46" fill="none" stroke="#a8772f" stroke-width="2"/><path d="M19 109h30l-7 9H26zM31 118h6l-3 10z" fill="url(#brass)"/></symbol>
 <symbol id="mosque" viewBox="0 0 330 250">
       <g fill="var(--wall)"><path d="M22 92h20v158H22zM288 92h20v158h-20z"/><path d="M56 158h218v92H56z"/><path d="M100 128h130v34H100z"/></g>
       <g fill="var(--wall2)"><path d="M34 92h8v158h-8zM300 92h8v158h-8z"/><path d="M17 88h30v8H17zM283 88h30v8h-30zM17 146h30v7H17zM283 146h30v7h-30zM52 154h226v7H52zM96 124h138v7H96z"/><path d="M248 161h26v89h-26z"/></g>
